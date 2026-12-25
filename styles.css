@@ -78,7 +78,6 @@ p, .authors, .venue { margin: 0 0 12px; color: var(--body-text); }
 ul { margin: 0; padding-left: 20px; }
 
 /* NEWS & PUBLICATIONS */
-/* NEWS & PUBLICATIONS */
 .news, .pubs { list-style: none; padding-left: 0; }
 
 .news li, .pubs li {
@@ -89,17 +88,23 @@ ul { margin: 0; padding-left: 20px; }
   padding: 14px;
 }
 
-/* Make news text flow as a regular paragraph */
-.news li { /* no flex here */ }
+.news li {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 12px;
+}
 
 .news .date {
-  display: inline-block;       /* keeps date as its own inline box */
-  width: 72px;                 /* fixed column for alignment */
-  margin-right: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  vertical-align: top;
+}
+
+@media (max-width: 640px) {
+  .header-wrap { grid-template-columns: 1fr; gap: 16px; }
+  .title h1 { font-size: 34px; padding-right: 42px; }
+  .avatar { width: 150px; }
+  .news li { grid-template-columns: 1fr; gap: 4px; }
 }
 
 /* (optional) link styling inside news */
@@ -109,6 +114,7 @@ ul { margin: 0; padding-left: 20px; }
 /* pubs stays block as before */
 .pubs li { display: block; }
 .pub-title { font-weight: 700; }
+.contribution-note { color: var(--muted); font-size: 14px; }
 .links a { margin-right: 10px; }
 
 /* Highlight my own name in author lists */
@@ -141,6 +147,8 @@ ul { margin: 0; padding-left: 20px; }
   vertical-align: middle;
   white-space: nowrap;
 }
+.venue-badge.iclr    { background: #b45309; }
+.venue-badge.eacl    { background: #047857; }
 .venue-badge.icml    { background: #8b5cf6; }   /* violet */
 .venue-badge.neurips { background: #2563eb; }   /* blue */
 .venue-badge.embc    { background: #0891b2; }   /* teal */
